@@ -46,7 +46,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
     };
     services.xserver.xkb.options = "compose:ralt";
 
@@ -79,8 +78,7 @@
       discord
       element-desktop
       signal-desktop
-      #teamspeak3 # removed from 26.05
-      mvtip.teamspeak6-client
+      teamspeak6-client
       telegram-desktop
       thunderbird
 
@@ -92,7 +90,7 @@
       imhex
       (proxmark3.override {hardwarePlatform = "PM3GENERIC";})
       remmina
-      mvtip.virt-manager
+      virt-manager
       wireshark
 
       corefonts
@@ -106,7 +104,7 @@
 
       evince # may be implicit with gnome
       google-chrome
-      libreoffice-fresh
+      libreoffice
       mvtip.tor-browser
       yubikey-manager
       yubioath-flutter

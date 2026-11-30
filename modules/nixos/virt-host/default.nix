@@ -8,7 +8,6 @@ in {
   virtualisation.libvirtd = {
     enable = true;
     hooks.daemon.powerpolicy-hook = ./libvirt-powerpolicy-hook.sh;
-    package = mvtip.libvirt;
     parallelShutdown = 2;
     qemu = {
       runAsRoot = false;

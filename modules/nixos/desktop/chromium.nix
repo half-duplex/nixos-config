@@ -1,19 +1,8 @@
 {
-  config,
   pkgs,
   lib,
   ...
-}: let
-  extraRecommended = config.programs.chromium.extraOptsRecommended;
-in {
-  options.programs.chromium.extraOptsRecommended = lib.mkOption {
-    type = lib.types.attrs;
-    description = ''
-      Like extraOpts, but "recommended" instead of "mandatory".
-    '';
-    default = {};
-  };
-
+}: {
   config = {
     environment.systemPackages = with pkgs; [chromium];
     programs.chromium = {
@@ -58,14 +47,6 @@ in {
         BlockThirdPartyCookies = true;
         BrowserSignin = 0;
         SafeBrowsingProtectionLevel = 1;
-      };
-    };
-    environment.etc = {
-      "chromium/policies/recommended/extra.json" = lib.mkIf (extraRecommended != {}) {
-        text = builtins.toJSON extraRecommended;
-      };
-      "opt/chrome/policies/recommended/extra.json" = lib.mkIf (extraRecommended != {}) {
-        text = builtins.toJSON extraRecommended;
       };
     };
   };

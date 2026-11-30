@@ -1,32 +1,47 @@
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 3472266661..321698b215 100644
+index 895fb7cd13..edd9b1e5a2 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -390,7 +390,6 @@ HistoryWidget::HistoryWidget(
- 	_botStart->addClickHandler([=] { sendBotStartCommand(); });
- 	_joinChannel->addClickHandler([=] { joinChannel(); });
- 	_muteUnmute->addClickHandler([=] { toggleMuteUnmute(); });
--	setupGiftToChannelButton();
- 	setupDirectMessageButton();
- 	_reportMessages->addClickHandler([=] { reportSelectedMessages(); });
- 	_field->submits(
-@@ -1082,6 +1081,7 @@ void HistoryWidget::refreshJoinChannelText() {
- }
- 
- void HistoryWidget::refreshGiftToChannelShown() {
-+	return;
- 	if (!_giftToChannel || !_peer) {
+@@ -1299,7 +1299,7 @@ void HistoryWidget::refreshGiftToChannelShown() {
  		return;
  	}
+ 	const auto channel = _peer->asChannel();
+-	_giftToChannel->setVisible(channel
++	_giftToChannel->setVisible(channel && false
+ 		&& channel->isBroadcast()
+ 		&& channel->stargiftsAvailable());
+ }
+@@ -4147,7 +4147,7 @@ void HistoryWidget::refreshSendGiftToggle() {
+ 		| Type::Unlimited
+ 		| Type::Limited
+ 		| Type::Unique;
+-	const auto has = user
++	const auto has = user && false
+ 		&& _canSendMessages
+ 		&& !user->isServiceUser()
+ 		&& !user->isSelf()
+diff --git a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
+index b6aa03ebc2..b90c9499a8 100644
+--- a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
++++ b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
+@@ -5693,7 +5693,7 @@ void ComposeControls::refreshSendGiftToggle() {
+ 		| Type::Unlimited
+ 		| Type::Limited
+ 		| Type::Unique;
+-	const auto has = _regularWindow
++	const auto has = _regularWindow && false
+ 		&& user
+ 		&& !_writeRestriction.current()
+ 		&& !user->isServiceUser()
 diff --git a/Telegram/SourceFiles/window/window_peer_menu.cpp b/Telegram/SourceFiles/window/window_peer_menu.cpp
-index e9eda212ba..5fa24d9f90 100644
+index 461532a599..f7e3c0fbfc 100644
 --- a/Telegram/SourceFiles/window/window_peer_menu.cpp
 +++ b/Telegram/SourceFiles/window/window_peer_menu.cpp
-@@ -1560,7 +1560,6 @@ void Filler::fillProfileActions() {
- 	addEditContact();
- 	addBotToGroup();
- 	addNewMembers();
--	addSendGift();
- 	addViewStatistics();
- 	addStoryArchive();
- 	addManageChat();
+@@ -1673,6 +1673,7 @@ void Filler::addTTLSubmenu(bool addSeparator) {
+ }
+ 
+ void Filler::addSendGift() {
++	return;
+ 	const auto user = _peer->asUser();
+ 	const auto channel = _peer->asBroadcast();
+ 	if (!user && !channel) {

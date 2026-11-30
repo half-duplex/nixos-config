@@ -37,7 +37,6 @@ in {
       };
       timeout = lib.mkDefault 1;
     };
-    initrd.systemd.enable = true;
     # load modules before a service/mount has to wait for it
     kernelModules = [
       "efi_pstore"
@@ -183,7 +182,6 @@ in {
   #security.lockKernelModules = true;
   security.protectKernelImage = true; # kernel.kexec_load_disabled=1 and nohibernate
   #security.forcePageTableIsolation = true;
-  security.unprivilegedUsernsClone = true; # linux_hardened only
   security.virtualisation.flushL1DataCache = "always";
   security.apparmor.enable = true;
   security.apparmor.killUnconfinedConfinables = true;
@@ -227,7 +225,7 @@ in {
     nssmdns6 = true;
     extraServiceFiles.ssh = "${pkgs.avahi}/etc/avahi/services/ssh.service";
   };
-  services.journald.extraConfig = "MaxRetentionSec=7d";
+  services.journald.settings.Journal.MaxRetentionSec = "7d";
   services.udev.extraRules = ''
     SUBSYSTEM=="block", ENV{ID_FS_TYPE}=="ntfs", ENV{ID_FS_TYPE}="ntfs3"
   '';

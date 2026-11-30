@@ -272,7 +272,6 @@
   systemd.services = {
     ensure-printers.wantedBy = lib.mkForce []; # fails if printer off
     cups-browsed.wantedBy = lib.mkForce []; # causes cups.socket to start cups.service
-    ollama.wantedBy = lib.mkForce [];
   };
   systemd.targets.postgresql.wantedBy = lib.mkForce [];
 
