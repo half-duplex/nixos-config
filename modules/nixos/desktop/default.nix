@@ -61,6 +61,7 @@
       gparted
       ntfs3g
       pavucontrol
+      pipewire.jack # for pw-jack wrapper
       powertop
       redshift
       wl-clipboard
