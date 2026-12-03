@@ -39,14 +39,16 @@
     };
 
     services.avahi.enable = true;
-
-    security.rtkit.enable = true;
+    services.flatpak.enable = true;
+    services.pcscd.enable = true; # yubikey ccid/piv
     services.pipewire = {
       enable = true;
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
     };
+    security.rtkit.enable = true;
+    services.speechd.enable = true;
     services.xserver.xkb.options = "compose:ralt";
 
     environment.systemPackages = with pkgs; let
@@ -128,10 +130,6 @@
       "qtwebengine-5.15.19" # for teamspeak3
     ];
 
-    services = {
-      flatpak.enable = true;
-      pcscd.enable = true; # yubikey ccid/piv
-    };
     users.users.mal.extraGroups = ["adbusers"];
     security = {
       polkit.enable = true;
