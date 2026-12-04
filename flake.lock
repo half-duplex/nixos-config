@@ -132,11 +132,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796309565,
-        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
+        "lastModified": 1796401240,
+        "narHash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
+        "rev": "d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c",
         "type": "github"
       },
       "original": {
@@ -193,11 +193,11 @@
     },
     "multiverse": {
       "locked": {
-        "lastModified": 1796273521,
-        "narHash": "sha256-MXxuYauUVYQrssSIu4rJrjWo8XZJvPLvWaNd/iLYIR0=",
+        "lastModified": 1796363139,
+        "narHash": "sha256-KeWjz830XYrX5y/p2mGfqN2ntgPzhizi7FDpKh9RFGs=",
         "owner": "fzakaria",
         "repo": "nixpkgs-multiverse",
-        "rev": "e50fe75271a3312a068a883c2667294727c5dbea",
+        "rev": "93e8c9194b492ad752de92f9f32fc364e051db65",
         "type": "github"
       },
       "original": {
@@ -263,11 +263,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795964093,
-        "narHash": "sha256-Yc3iRl+3qGWlb3R6t43tX5ifHOpm/UuG38WBO1V2+2E=",
+        "lastModified": 1796410677,
+        "narHash": "sha256-r5PUG4K5lr530RAk6wEEWRXCeOhrUBQb9la7jcggyps=",
         "owner": "nvmd",
         "repo": "nixos-raspberrypi",
-        "rev": "82f80ecc62a8ada7b1e4b3f9f9de38e79b2b9523",
+        "rev": "f00bfb1d901328a8f4c159ad635e303e17f06313",
         "type": "github"
       },
       "original": {
@@ -278,11 +278,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796208495,
-        "narHash": "sha256-KeofS8xUvYMTxGo4ueBKQJrxXKbece2h7bXmiAOL+Dw=",
-        "rev": "ddb397fda8b255035d717e1d2b9170f57a8edfc7",
+        "lastModified": 1796288735,
+        "narHash": "sha256-kTFKIqEYYC5XSV9vsMic8DpG/0cu+c0KPrglSt/AA0E=",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.838.ddb397fda8b2/nixexprs.tar.zst?lastModified=1796208495&rev=ddb397fda8b255035d717e1d2b9170f57a8edfc7"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.937.dd3cfcafd316/nixexprs.tar.zst?lastModified=1796288735&rev=dd3cfcafd3168dacca0c76edcb40f60247041ade"
       },
       "original": {
         "type": "tarball",
