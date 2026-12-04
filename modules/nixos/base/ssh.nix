@@ -26,18 +26,25 @@ in {
       }
     ];
     authorizedKeysInHomedir = false;
+    sftpFlags = ["-f AUTHPRIV" "-l INFO"];
     settings = {
-      AllowGroups = ["ssh-users"];
-      KbdInteractiveAuthentication = false;
-      PasswordAuthentication = false;
-
       # https://blog.stribik.technology/2015/01/04/secure-secure-shell.html
       # https://infosec.mozilla.org/guidelines/openssh
+
+      AllowGroups = ["ssh-users"];
+      AuthenticationMethods = "publickey";
+      KbdInteractiveAuthentication = false;
+      PasswordAuthentication = false;
+      LogLevel = "VERBOSE";
+      #ModuliFile = ""; # TODO
       KexAlgorithms = [
-        #"sntrup761x25519-sha512"
-        #"sntrup761x25519-sha512@openssh.com"
+        "mlkem768x25519-sha256"
+        "sntrup761x25519-sha512"
+        "sntrup761x25519-sha512@openssh.com"
         "curve25519-sha256"
         "curve25519-sha256@libssh.org"
+        "ecdh-sha2-nistp521"
+        "ecdh-sha2-nistp384"
         "diffie-hellman-group-exchange-sha256"
       ];
       Ciphers = [
