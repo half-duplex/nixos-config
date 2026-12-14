@@ -81,9 +81,22 @@
       discord
       element-desktop
       signal-desktop
-      teamspeak6-client
       telegram-desktop
       thunderbird
+
+      # They delete old versions from their CDN before even nixpkgs-unstable
+      # updates, so just bump it here so my builds work
+      (teamspeak6-client.overrideAttrs (prev: let
+        minVersion = "6.0.0-beta5.3";
+      in
+        lib.optionalAttrs (0 < lib.compareVersions minVersion prev.version)
+        {
+          version = minVersion;
+          src = fetchurl {
+            url = "https://files.teamspeak-services.com/pre_releases/client/${minVersion}/teamspeak-client.tar.xz";
+            hash = "sha256-huSjPe8suSKbhvvaNLsRKYVfu76YcM6oIUGZFL83jTU=";
+          };
+        }))
 
       alacritty
       android-tools
@@ -126,9 +139,6 @@
       #    vscodevim.vim
       #  ];
       #})
-    ];
-    nixpkgs.config.permittedInsecurePackages = [
-      "qtwebengine-5.15.19" # for teamspeak3
     ];
 
     users.users.mal.extraGroups = ["adbusers"];
