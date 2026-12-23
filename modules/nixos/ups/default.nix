@@ -27,7 +27,7 @@ in {
       ups.local = lib.mkIf cfg.localCyberPower {
         port = "auto";
         driver = "usbhid-ups";
-        directives = ["vendorid = 0764" "productid = 0501"];
+        directives = ["vendorid = 0764" "productid = 0501" "pollonly"];
       };
       upsd.listen = [{address = "0.0.0.0";}];
       # TODO: add desktop notifications if host is desktop
