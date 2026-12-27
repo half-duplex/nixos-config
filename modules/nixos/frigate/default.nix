@@ -48,7 +48,6 @@ in {
             failed_login_rate_limit = "";
             trusted_proxies = ["127.0.0.1" "::1"];
           };
-          database.path = "/persist/frigate/frigate.db";
           ui = {
             time_format = "24hour";
           };
