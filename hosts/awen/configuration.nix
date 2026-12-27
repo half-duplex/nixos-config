@@ -366,7 +366,13 @@ in {
               connect-src = "'self' data: https://brands.home-assistant.io"; # icons via SW
               font-src = "'self' data: https://cdnjs.cloudflare.com";
               frame-ancestors = "'self'";
-              img-src = "'self' data: https://basemaps.cartocdn.com https://brands.home-assistant.io";
+              img-src = [
+                "'self'"
+                "data:"
+                "https://basemaps.cartocdn.com"
+                "https://brands.home-assistant.io"
+                "https://music.sec.gd"
+              ];
               script-src = "'self' 'unsafe-inline' https://cdnjs.cloudflare.com";
               style-src = "'self' 'unsafe-inline' https://cdnjs.cloudflare.com";
             };
