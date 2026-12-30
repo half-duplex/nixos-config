@@ -61,13 +61,15 @@
       gparted
       ntfs3g
       pavucontrol
-      pipewire.jack # for pw-jack wrapper
       powertop
       redshift
       wl-clipboard
       xclip
 
-      carla
+      pipewire.jack # for pw-jack wrapper
+      (writeShellScriptBin "carla" ''
+        exec ${pipewire.jack}/bin/pw-jack ${carla}/bin/carla "$@"
+      '')
       rnnoise-plugin
       ffmpeg-full
       darktable
