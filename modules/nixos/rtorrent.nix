@@ -105,10 +105,11 @@ in {
       configText = lib.mkOverride 10 ''
         directory.default.set = "${rtCfg.dataDir}"
 
-        network.port_range.set = ${toString config.services.rtorrent.port}-${toString config.services.rtorrent.port}
-        network.port_random.set = no
+        network.listen.port.range.set = ${toString config.services.rtorrent.port}-${toString config.services.rtorrent.port}
+        network.listen.port.random.set = no
 
         dht.mode.set = disable
+        dht.add_node = dht.transmissionbt.com
         protocol.pex.set = no
         trackers.use_udp.set = no
 
@@ -124,9 +125,7 @@ in {
 
         protocol.encryption.set = allow_incoming,try_outgoing,enable_retry
 
-        network.http.max_open.set = 200
-        network.max_open_files.set = 2000
-        network.max_open_sockets.set = 4000
+        system.sockets.max_size.set = 16384
 
         pieces.memory.max.set = 1800M
         network.xmlrpc.size_limit.set = 8M
@@ -136,20 +135,19 @@ in {
         #log.xmlrpc = (cat, (cfg.logs), "xmlrpc.log")
         #execute.nothrow = sh, -c, (cat, "echo >", (session.path), "rtorrent.pid", " ", (system.pid))
 
-        encoding.add = utf8
         system.umask.set = 0027
         # what is system.cwd.set used for?
         system.cwd.set = "${rtCfg.sessionDir}"
         network.http.dns_cache_timeout.set = 25
 
-        schedule2 = watch_start, 120, 10, ((load.start, (cat, "${rtCfg.watchDir}", "/start/*.torrent")))
-        schedule2 = watch_load, 130, 10, ((load.normal, (cat, "${rtCfg.watchDir}", "/load/*.torrent")))
+        schedule = watch_start, 120, 10, ((load.start, (cat, "${rtCfg.watchDir}", "/start/*.torrent")))
+        schedule = watch_load, 130, 10, ((load.normal, (cat, "${rtCfg.watchDir}", "/load/*.torrent")))
 
         # Logging:
         #   Levels = critical error warn notice info debug
         #   Groups = connection_* dht_* peer_* rpc_* storage_* thread_* tracker_* torrent_*
         log.open_file = "log", (cat,"${rtCfg.logDir}/",(system.time),".log")
-        log.add_output = "info", "log"
+        #log.add_output = "info", "log"
         #log.add_output = "tracker_debug", "log"
 
         scgi_local = "${rtCfg.rpcSocket}"
