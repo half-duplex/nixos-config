@@ -94,6 +94,7 @@ in {
       onlySSL = true;
       enableACME = true;
       # impractical to add security headers to all of the locations =\
+      extraConfig = "access_log /var/log/nginx/frigate.log;";
     };
     systemd.services.go2rtc.serviceConfig.LoadCredential =
       lib.map (secret: "${secret}:${config.sops.secrets.${secret}.path}") secrets;
