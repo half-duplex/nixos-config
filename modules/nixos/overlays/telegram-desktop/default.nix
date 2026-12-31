@@ -2,7 +2,7 @@
   nixpkgs.overlays = [
     (
       _: prev: {
-        telegram-desktop = prev.telegram-desktop.overrideAttrs (finalAttrs: prevAttrs: {
+        telegram-desktop = prev.telegram-desktop.overrideAttrs (_: prevAttrs: {
           unwrapped = prevAttrs.unwrapped.overrideAttrs {
             patches =
               (prevAttrs.unwrapped.patches or [])
