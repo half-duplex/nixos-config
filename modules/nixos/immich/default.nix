@@ -64,55 +64,56 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    services = {
-      immich = {
-        enable = true;
-        package = (config.multiverse.instance.at "tip").immich;
-        accelerationDevices = ["/dev/dri/renderD128"];
-        environment = {
-          IMMICH_CONFIG_FILE = config.sops.templates."immich.json".path;
-        };
-        machine-learning.environment = {
-          HF_XET_CACHE = cachePath + "huggingface-xet-cache";
-          MACHINE_LEARNING_CACHE_FOLDER = lib.mkForce (cachePath + "model-cache");
-          MPLCONFIGDIR = lib.mkForce (cachePath + "matplotlib-cache");
-        };
-        #package = pkgs.nixpkgsUnstable.immich;
-        host = "127.0.0.1"; # "localhost" causes v6-only listen
-        mediaLocation = "/mnt/data/immich/media";
-        settings = null; # let sops write it
+    services.immich = {
+      enable = true;
+      package = (config.multiverse.instance.at "tip").immich;
+      accelerationDevices = ["/dev/dri/renderD128"];
+      environment = {
+        IMMICH_CONFIG_FILE = config.sops.templates."immich.json".path;
       };
-      nginx.virtualHosts = lib.mkIf cfg.nginx.enable {
-        "${cfg.nginx.hostname}" = {
-          onlySSL = true;
-          enableACME = true;
-          extraConfig =
-            nginxHeaders {
-              Content-Security-Policy = {
-                connect-src = "'self' https://tiles.immich.cloud/ https://static.immich.cloud/tiles/";
-                frame-ancestors = "'self'";
-                img-src = "'self' blob: data:";
-                script-src = "'self' 'unsafe-inline' 'wasm-unsafe-eval'";
-                style-src = "'self' 'unsafe-inline'";
-                worker-src = "'self' blob:";
-              };
+      machine-learning.environment = {
+        HF_XET_CACHE = cachePath + "huggingface-xet-cache";
+        MACHINE_LEARNING_CACHE_FOLDER = lib.mkForce (cachePath + "model-cache");
+        MPLCONFIGDIR = lib.mkForce (cachePath + "matplotlib-cache");
+      };
+      host = "127.0.0.1"; # "localhost" causes v6-only listen
+      mediaLocation = "/mnt/data/immich/media";
+      settings = null; # let sops write it
+    };
+    systemd.services.immich-server.serviceConfig = {
+      ReadWritePaths = [config.services.immich.mediaLocation];
+      RequiresMountsFor = [config.services.immich.mediaLocation];
+    };
+    services.nginx.virtualHosts = lib.mkIf cfg.nginx.enable {
+      "${cfg.nginx.hostname}" = {
+        onlySSL = true;
+        enableACME = true;
+        extraConfig =
+          nginxHeaders {
+            Content-Security-Policy = {
+              connect-src = "'self' https://tiles.immich.cloud/ https://static.immich.cloud/tiles/";
+              frame-ancestors = "'self'";
+              img-src = "'self' blob: data:";
+              script-src = "'self' 'unsafe-inline' 'wasm-unsafe-eval'";
+              style-src = "'self' 'unsafe-inline'";
+              worker-src = "'self' blob:";
+            };
+          }
+          + concatStringsSep "\n" (
+            mapAttrsToList (k: v: "${k} ${v};") {
+              access_log = "/var/log/nginx/immich.log";
+              client_body_timeout = "180s";
+              client_body_buffer_size = "1024k";
+              client_max_body_size = "50000M";
+              proxy_request_buffering = "off";
+              proxy_read_timeout = "600s";
+              proxy_send_timeout = "600s";
+              send_timeout = "600s";
             }
-            + concatStringsSep "\n" (
-              mapAttrsToList (k: v: "${k} ${v};") {
-                access_log = "/var/log/nginx/immich.log";
-                client_body_timeout = "180s";
-                client_body_buffer_size = "1024k";
-                client_max_body_size = "50000M";
-                proxy_request_buffering = "off";
-                proxy_read_timeout = "600s";
-                proxy_send_timeout = "600s";
-                send_timeout = "600s";
-              }
-            );
-          locations."/" = {
-            proxyPass = "http://127.0.0.1:${toString config.services.immich.port}";
-            proxyWebsockets = true;
-          };
+          );
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:${toString config.services.immich.port}";
+          proxyWebsockets = true;
         };
       };
     };
