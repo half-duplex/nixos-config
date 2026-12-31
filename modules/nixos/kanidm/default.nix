@@ -6,13 +6,15 @@
 }: let
   nsCfg = config.mal.services.kanidm;
   cfg = config.services.kanidm.server;
-  package = pkgs.kanidm_1_12;
+  package = pkgs.kanidmTPM_1_12;
   bindPort = 6286;
 in {
   imports = [
     ./acme.nix
     ./checkconfig.nix
     ./db_path.nix
+    ./firewall.nix
+    ./hwtpm.nix
     ./nginx.nix
   ];
 
@@ -21,7 +23,6 @@ in {
   in {
     mal.services.kanidm = {
       enable = mkEnableOption "Configure the Kanidm IDP";
-      # idk if it's appropriate to just use settings.origin/settings.domain
       hostname = mkOption {
         default = "id.sec.gd";
         description = "The domain/origin/vhost to configure";
@@ -43,16 +44,10 @@ in {
     lib.mkIf nsCfg.enable {
       services.kanidm = {
         inherit package;
-        # TODO: enable client and unix on other hosts?
+        # TODO: enable client and unix on other hosts
         client = {
           enable = true;
-          settings.uri =
-            "https://"
-            + (
-              if config.services.kanidm.server.enable
-              then bind
-              else nsCfg.hostname
-            );
+          settings.uri = "https://${nsCfg.hostname}";
         };
         server = {
           enable = true;
@@ -72,8 +67,10 @@ in {
           };
         };
         unix = {
-          enable = true;
+          #enable = true;
           settings = {
+            default_shell = config.users.defaultUserShell;
+            hsm_type = "tpm";
           };
         };
       };
