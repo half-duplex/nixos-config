@@ -49,8 +49,11 @@
       "amd_pstate=active"
     ];
     kernelPackages = lib.mkForce pkgs.linuxPackages;
-    extraModprobeConfig = ''
-      options zfs zfs_arc_sys_free=${toString (2 * 1024 * 1024 * 1024)}
+    extraModprobeConfig = let
+      arcMax = 8 * 1024 * 1024 * 1024;
+      arcFree = 2 * 1024 * 1024 * 1024;
+    in ''
+      options zfs zfs_arc_max=${toString arcMax} zfs_arc_sys_free=${toString arcFree}
     '';
   };
   console.earlySetup = true;
